@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceCraft • Verified Google Customer Reviews & Wall of Love</title>
+    <meta name="description" content="Professional Apple-grade customer review showcase featuring full-width glassmorphism header, verified Google reviews, real-time search, category filtering, 3D card tilt effects, and 2-color proximity liquid character wave text animations.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Technical Background Grid Lines Layer -->
+    <div class="grid-pattern-bg" aria-hidden="true"></div>
+
+    <!-- Full-Width Translucent Top Navigation Header Bar -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg class="google-icon-svg-lg" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                </svg>
+                <span class="brand-title">VoiceCraft • Wall of Love</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="#reviews-grid" class="nav-link active">Overview</a>
+                <a href="#search-section" class="nav-link">Search Reviews</a>
+                <a href="#stats-overview" class="nav-link">Analytics</a>
+            </div>
+
+            <button class="nav-cta-btn" id="open-submit-modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Write a Review</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Full Screen Width Hero Header Section with Deep Glassmorphism Blur Effect -->
+    <header class="header-hero-wrapper" id="stats-overview">
+        <div class="reviews-header">
+            <div class="pill-badge yellow-header-badge">
+                <svg class="google-icon-svg" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                </svg>
+                <span>Google Verified Reviews</span>
+            </div>
+            
+            <h1 class="yellow-headline liquid-target" data-base-color="rgb(245, 158, 11)" data-active-color="rgb(255, 255, 255)">Loved by Visionary Teams.</h1>
+            
+            <p class="section-subtitle">
+                Authentic 5-star ratings and verified experiences from tech executives, lead designers, and engineering directors worldwide.
+            </p>
+
+            <!-- Hero Analytics & Rating Breakdown Card -->
+            <div class="rating-breakdown-card">
+                <div class="score-box-left">
+                    <div class="google-logo-row">
+                        <svg class="google-icon-svg-lg" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                        </svg>
+                        <span class="score-val liquid-target" data-base-color="rgb(245, 158, 11)" data-active-color="rgb(255, 255, 255)">4.96</span>
+                    </div>
+
+                    <div class="stars-column">
+                        <div class="stars-row">
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <span class="rating-subtext">Based on 1,940+ Verified Ratings</span>
+                    </div>
+                </div>
+
+                <div class="bars-column-right">
+                    <div class="bar-item">
+                        <span class="bar-lbl">5 Stars</span>
+                        <div class="bar-track"><div class="bar-fill" style="width: 96%;"></div></div>
+                        <span class="bar-pct">96%</span>
+                    </div>
+                    <div class="bar-item">
+                        <span class="bar-lbl">4 Stars</span>
+                        <div class="bar-track"><div class="bar-fill" style="width: 4%;"></div></div>
+                        <span class="bar-pct">4%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Toolbar: Filters & Live Real-time Search Input -->
+            <div class="controls-bar" id="search-section">
+                <div class="category-tabs" role="tablist">
+                    <button class="tab-btn active" data-category="all" role="tab">All Reviews (6)</button>
+                    <button class="tab-btn" data-category="design" role="tab">Design & UX</button>
+                    <button class="tab-btn" data-category="engineering" role="tab">Engineering</button>
+                    <button class="tab-btn" data-category="enterprise" role="tab">Enterprise</button>
+                    <button class="tab-btn parade-btn" id="trigger-parade-btn" role="button">🚶‍♂️ Replay Parade</button>
+                </div>
+
+                <div class="search-box-wrapper">
+                    <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="live-search-input" placeholder="Search customer, company, or keyword..." aria-label="Search reviews">
+                </div>
+            </div>
+            
+            <div class="showing-status-bar">
+                <span id="showing-count-text">Showing 6 of 6 Verified Google Reviews</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Experience Container -->
+    <div class="main-wrapper">
+
+        <!-- Perfectly Aligned Asymmetrical Grid of White Glowing Cards -->
+        <main class="reviews-grid" id="reviews-grid">
+
+            <!-- CARD 1 -->
+            <article class="review-card white-glow-card col-span-2" data-category="design" data-walk-style="strut" style="--limb-color: #2563EB;">
+                <!-- Cartoon Character Attachments -->
+                <div class="card-character">
+                    <div class="card-eyes">
+                        <div class="eye left-eye"><div class="pupil"></div></div>
+                        <div class="eye right-eye"><div class="pupil"></div></div>
+                    </div>
+                    <div class="card-arm left-arm"><div class="glove glove-yellow"></div></div>
+                    <div class="card-arm right-arm"><div class="glove glove-yellow"></div></div>
+                    <div class="card-legs">
+                        <div class="leg left-leg"><div class="shoe shoe-blue"></div></div>
+                        <div class="leg right-leg"><div class="shoe shoe-blue"></div></div>
+                    </div>
+                </div>
+
+                <div class="card-glare-light"></div>
+                
+                <div class="card-top">
+                    <div class="quote-badge accent-blue">
+                        <svg class="quote-svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="stars-row">
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <span class="verified-pill google-pill">
+                            <svg class="google-icon-svg-sm" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                            </svg>
+                            Google Verified
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <blockquote class="review-text liquid-target" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(124, 58, 237)">
+                        "The luminous white glow and Apple-level 3D cursor tilt make this feel less like a website component and more like a high-end physical hardware experience."
+                    </blockquote>
+                </div>
+
+                <div class="card-footer">
+                    <div class="author-info">
+                        <div class="author-avatar avatar-blue">ER</div>
+                        <div class="author-text">
+                            <h3 class="author-name liquid-target" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(2, 132, 199)">Elena Rostova</h3>
+                            <p class="author-title">VP of Design, CloudScale Systems</p>
+                        </div>
+                    </div>
+                    <button class="upvote-btn" data-count="142" aria-label="Helpful review">
+                        <svg class="thumbs-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                        <span class="upvote-count">142</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- CARD 2 -->
+            <article class="review-card white-glow-card col-span-1" data-category="engineering" data-walk-style="sneak" style="--limb-color: #7C3AED;">
+                <!-- Cartoon Character Attachments -->
+                <div class="card-character">
+                    <div class="card-eyes">
+                        <div class="eye left-eye"><div class="pupil"></div></div>
+                        <div class="eye right-eye"><div class="pupil"></div></div>
+                    </div>
+                    <div class="card-arm left-arm"><div class="glove glove-coral"></div></div>
+                    <div class="card-arm right-arm"><div class="glove glove-coral"></div></div>
+                    <div class="card-legs">
+                        <div class="leg left-leg"><div class="shoe shoe-violet"></div></div>
+                        <div class="leg right-leg"><div class="shoe shoe-violet"></div></div>
+                    </div>
+                </div>
+
+                <div class="card-glare-light"></div>
+                
+                <div class="card-top">
+                    <div class="quote-badge accent-violet">
+                        <svg class="quote-svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="stars-row">
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <span class="verified-pill google-pill">
+                            <svg class="google-icon-svg-sm" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                            </svg>
+                            Google Verified
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <blockquote class="review-text liquid-target" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(124, 58, 237)">
+                        "Removing the dark 3D shadows and replacing them with a soft white glow gives it an unprecedented tactile aura."
+                    </blockquote>
+                </div>
+
+                <div class="card-footer">
+                    <div class="author-info">
+                        <div class="author-avatar avatar-violet">MC</div>
+                        <div class="author-text">
+                            <h3 class="author-name liquid-target" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(124, 58, 237)">Marcus Chen</h3>
+                            <p class="author-title">CTO, Apex Engineering</p>
+                        </div>
+                    </div>
+                    <button class="upvote-btn" data-count="98" aria-label="Helpful review">
+                        <svg class="thumbs-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                        <span class="upvote-count">98</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- CARD 3 -->
+            <article class="review-card white-glow-card col-span-1" data-category="enterprise" data-walk-style="wobble" style="--limb-color: #DC2626;">
+                <!-- Cartoon Character Attachments -->
+                <div class="card-character">
+                    <div class="card-eyes">
+                        <div class="eye left-eye"><div class="pupil"></div></div>
+                        <div class="eye right-eye"><div class="pupil"></div></div>
+                    </div>
+                    <div class="card-arm left-arm"><div class="glove glove-cyan"></div></div>
+                    <div class="card-arm right-arm"><div class="glove glove-cyan"></div></div>
+                    <div class="card-legs">
+                        <div class="leg left-leg"><div class="shoe shoe-red"></div></div>
+                        <div class="leg right-leg"><div class="shoe shoe-red"></div></div>
+                    </div>
+                </div>
+
+                <div class="card-glare-light"></div>
+                
+                <div class="card-top">
+                    <div class="quote-badge accent-red">
+                        <svg class="quote-svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+                    <span class="verified-pill google-pill">
+                        <svg class="google-icon-svg-sm" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                        </svg>
+                        Google Verified
+                    </span>
+                </div>
+
+                <div class="card-body">
+                    <div class="stars-row margin-bottom-sm">
+                        <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+
+                    <blockquote class="review-text liquid-target" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(225, 29, 72)">
+                        "Deploying this design system across 200+ micro-frontends delivered pure executive elegance."
+                    </blockquote>
+
+                    <div class="metric-highlight-box">
+                        <span class="metric-val liquid-target" data-base-color="rgb(225, 29, 72)" data-active-color="rgb(124, 58, 237)">+340%</span>
+                        <span class="metric-lbl">User Engagement Rate</span>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="author-info">
+                        <div class="author-avatar avatar-red">SK</div>
+                        <div class="author-text">
+                            <h3 class="author-name liquid-target" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(225, 29, 72)">Sophia Kapoor</h3>
+                            <p class="author-title">Head of Frontend, NextGen AI</p>
+                        </div>
+                    </div>
+                    <button class="upvote-btn" data-count="215" aria-label="Helpful review">
+                        <svg class="thumbs-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                        <span class="upvote-count">215</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- CARD 4 -->
+            <article class="review-card white-glow-card col-span-2" data-category="design" data-walk-style="cool" style="--limb-color: #D97706;">
+                <!-- Cartoon Character Attachments -->
+                <div class="card-character">
+                    <div class="card-eyes">
+                        <div class="eye left-eye"><div class="pupil"></div></div>
+                        <div class="eye right-eye"><div class="pupil"></div></div>
+                    </div>
+                    <div class="card-arm left-arm"><div class="glove glove-purple"></div></div>
+                    <div class="card-arm right-arm"><div class="glove glove-purple"></div></div>
+                    <div class="card-legs">
+                        <div class="leg left-leg"><div class="shoe shoe-yellow"></div></div>
+                        <div class="leg right-leg"><div class="shoe shoe-yellow"></div></div>
+                    </div>
+                </div>
+
+                <div class="card-glare-light"></div>
+                
+                <div class="card-top">
+                    <div class="quote-badge accent-yellow">
+                        <svg class="quote-svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="stars-row">
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <span class="verified-pill google-pill">
+                            <svg class="google-icon-svg-sm" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                            </svg>
+                            Google Verified
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <blockquote class="review-text liquid-target" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(124, 58, 237)">
+                        "The liquid text wave coupled with ProMotion-like cursor tracking transitions elevates this interface to Apple keynote standards."
+                    </blockquote>
+                </div>
+
+                <div class="card-footer">
+                    <div class="author-info">
+                        <div class="author-avatar avatar-yellow">DV</div>
+                        <div class="author-text">
+                            <h3 class="author-name liquid-target" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(217, 119, 6)">David Vance</h3>
+                            <p class="author-title">Principal UX Architect, Horizon Labs</p>
+                        </div>
+                    </div>
+                    <button class="upvote-btn" data-count="176" aria-label="Helpful review">
+                        <svg class="thumbs-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                        <span class="upvote-count">176</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- CARD 5 -->
+            <article class="review-card white-glow-card col-span-1" data-category="engineering" data-walk-style="march" style="--limb-color: #0284C7;">
+                <!-- Cartoon Character Attachments -->
+                <div class="card-character">
+                    <div class="card-eyes">
+                        <div class="eye left-eye"><div class="pupil"></div></div>
+                        <div class="eye right-eye"><div class="pupil"></div></div>
+                    </div>
+                    <div class="card-arm left-arm"><div class="glove glove-lime"></div></div>
+                    <div class="card-arm right-arm"><div class="glove glove-lime"></div></div>
+                    <div class="card-legs">
+                        <div class="leg left-leg"><div class="shoe shoe-blue"></div></div>
+                        <div class="leg right-leg"><div class="shoe shoe-blue"></div></div>
+                    </div>
+                </div>
+
+                <div class="card-glare-light"></div>
+                
+                <div class="card-top">
+                    <div class="quote-badge accent-blue">
+                        <svg class="quote-svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="stars-row">
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <span class="verified-pill google-pill">
+                            <svg class="google-icon-svg-sm" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                            </svg>
+                            Google Verified
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <blockquote class="review-text liquid-target" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(2, 132, 199)">
+                        "Clean, lightweight, and blazingly fast. 100% vanilla web stack execution with zero performance overhead."
+                    </blockquote>
+                </div>
+
+                <div class="card-footer">
+                    <div class="author-info">
+                        <div class="author-avatar avatar-blue">AL</div>
+                        <div class="author-text">
+                            <h3 class="author-name liquid-target" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(2, 132, 199)">Alex Rivera</h3>
+                            <p class="author-title">Lead Systems Engineer, Pulse Network</p>
+                        </div>
+                    </div>
+                    <button class="upvote-btn" data-count="89" aria-label="Helpful review">
+                        <svg class="thumbs-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                        <span class="upvote-count">89</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- CARD 6 -->
+            <article class="review-card white-glow-card col-span-2" data-category="enterprise" data-walk-style="stomp" style="--limb-color: #E11D48;">
+                <!-- Cartoon Character Attachments -->
+                <div class="card-character">
+                    <div class="card-eyes">
+                        <div class="eye left-eye"><div class="pupil"></div></div>
+                        <div class="eye right-eye"><div class="pupil"></div></div>
+                    </div>
+                    <div class="card-arm left-arm"><div class="glove glove-orange"></div></div>
+                    <div class="card-arm right-arm"><div class="glove glove-orange"></div></div>
+                    <div class="card-legs">
+                        <div class="leg left-leg"><div class="shoe shoe-violet"></div></div>
+                        <div class="leg right-leg"><div class="shoe shoe-violet"></div></div>
+                    </div>
+                </div>
+
+                <div class="card-glare-light"></div>
+                
+                <div class="card-top">
+                    <div class="quote-badge accent-violet">
+                        <svg class="quote-svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="stars-row">
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <span class="verified-pill google-pill">
+                            <svg class="google-icon-svg-sm" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                            </svg>
+                            Google Verified
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <blockquote class="review-text liquid-target" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(124, 58, 237)">
+                        "Luminous white glowing cards against a technical grid backdrop create the gold standard for high-converting customer testimonial grids."
+                    </blockquote>
+                </div>
+
+                <div class="card-footer">
+                    <div class="author-info">
+                        <div class="author-avatar avatar-violet">JT</div>
+                        <div class="author-text">
+                            <h3 class="author-name liquid-target" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(124, 58, 237)">Jonathan Thorne</h3>
+                            <p class="author-title">Chief Operating Officer, Luminary Global</p>
+                        </div>
+                    </div>
+                    <button class="upvote-btn" data-count="310" aria-label="Helpful review">
+                        <svg class="thumbs-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                        <span class="upvote-count">310</span>
+                    </button>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- Technical Footer -->
+        <footer class="reviews-footer">
+            <div class="footer-left">
+                <span class="footer-brand">VoiceCraft Reviews</span>
+                <span class="footer-copy">© 2026 VoiceCraft Inc. All verified customer data synced via Google Business API.</span>
+            </div>
+            <div class="footer-right">
+                <span class="trust-badge-footer">
+                    <svg class="shield-footer-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    100% Authentic Customer Verification
+                </span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Review Inspection Modal Pop-up (Luminous White Lightbox) -->
+    <div class="modal-overlay" id="review-modal-overlay" aria-hidden="true">
+        <div class="modal-card-glow" role="dialog" aria-modal="true" aria-labelledby="modal-author-name">
+            <button class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="modal-header">
+                <div class="modal-stars-row" id="modal-stars"></div>
+                <span class="verified-pill google-pill" id="modal-badge">
+                    <svg class="google-icon-svg-sm" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                    Google Verified
+                </span>
+            </div>
+            <blockquote class="modal-quote liquid-target" id="modal-quote-text" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(124, 58, 237)"></blockquote>
+            <div class="modal-author-row">
+                <div class="author-avatar" id="modal-avatar"><span></span></div>
+                <div class="modal-author-info">
+                    <h2 class="author-name liquid-target" id="modal-author-name" data-base-color="rgb(15, 23, 42)" data-active-color="rgb(2, 132, 199)"></h2>
+                    <p class="author-title" id="modal-author-title"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Review Modal -->
+    <div class="modal-overlay" id="submit-modal-overlay" aria-hidden="true">
+        <div class="modal-card-glow" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+            <button class="modal-close-btn" id="submit-modal-close" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="modal-header">
+                <h2 id="submit-modal-title" style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800; color: var(--text-dark-primary);">Share Your Experience</h2>
+            </div>
+            <form id="review-submit-form" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+                <input type="text" placeholder="Your Name" required style="padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid #E2E8F0; font-family: var(--font-body); outline: none;">
+                <input type="text" placeholder="Designation & Company (e.g. VP of Design, Apple)" required style="padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid #E2E8F0; font-family: var(--font-body); outline: none;">
+                <textarea placeholder="Write your review here..." rows="4" required style="padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid #E2E8F0; font-family: var(--font-body); outline: none; resize: vertical;"></textarea>
+                <button type="submit" style="padding: 0.85rem 1.5rem; background: var(--yellow-headline); color: #0F172A; font-weight: 800; border: none; border-radius: 9999px; cursor: pointer; transition: transform 0.2s ease;">Submit Verified Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>

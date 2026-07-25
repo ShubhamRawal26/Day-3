@@ -1,0 +1,1307 @@
+/* ==========================================================================
+   Customer Reviews & Testimonials Section
+   Apple-Level ProMotion Experience • 2-Color Liquid Character Wave Engine
+   ========================================================================== */
+
+/* --- Design Tokens --- */
+:root {
+    /* Sleek Deep Space Canvas Base */
+    --bg-page: #080B11;
+    
+    /* White Glowing Cards */
+    --bg-card-white: #FFFFFF;
+    --bg-card-white-hover: #FFFFFF;
+
+    /* Ethereal Luminous White Halo Glows */
+    --white-glow-ambient: 
+        0 0 30px rgba(255, 255, 255, 0.22),
+        0 0 60px rgba(255, 255, 255, 0.08),
+        inset 0 0 2px rgba(255, 255, 255, 0.9);
+
+    --white-glow-hover: 
+        0 0 50px rgba(255, 255, 255, 0.55),
+        0 0 100px rgba(255, 255, 255, 0.28),
+        0 20px 45px rgba(0, 0, 0, 0.45);
+
+    /* Vibrant Yellow Accent */
+    --yellow-headline: #F59E0B;
+    --yellow-bright: #FFC107;
+    --yellow-star: #FFC107;
+    
+    /* Text Colors inside White Cards */
+    --text-dark-primary: #0F172A;
+    --text-dark-secondary: #475569;
+    --text-dark-muted: #64748B;
+
+    /* Accents */
+    --accent-blue: #0284C7;
+    --accent-violet: #7C3AED;
+    --accent-red: #E11D48;
+
+    /* Fonts & Radius */
+    --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    
+    --radius-card: 24px;
+    --radius-pill: 9999px;
+
+    --apple-spring: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Base Reset & Setup --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-page);
+    color: #FFFFFF;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4.5rem;
+    padding-bottom: 3rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* --- Technical Background Grid Pattern --- */
+.grid-pattern-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-size: 44px 44px;
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 85%);
+    -webkit-mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 85%);
+}
+
+/* --- Full Screen Width Top Navigation Header Bar --- */
+.top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 4.5rem;
+    z-index: 500;
+    background: rgba(8, 11, 17, 0.75);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 2rem;
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1240px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    color: #94A3B8;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: var(--apple-spring);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--yellow-headline);
+}
+
+.nav-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-pill);
+    background: var(--yellow-headline);
+    color: #0F172A;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 800;
+    border: 1px solid var(--yellow-bright);
+    cursor: pointer;
+    transition: var(--apple-spring);
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+.nav-cta-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.nav-cta-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5);
+}
+
+/* --- Full Screen Width Hero Header Section with Deep Glass Frost Blur --- */
+.header-hero-wrapper {
+    width: 100%;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 3.5rem 1.5rem 3rem 1.5rem;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+.reviews-header {
+    width: 100%;
+    max-width: 1240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+}
+
+.pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.5rem 1.2rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: var(--apple-spring);
+}
+
+.yellow-header-badge {
+    background: var(--yellow-headline);
+    color: #0F172A;
+    border: 1px solid var(--yellow-bright);
+    font-weight: 800;
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);
+}
+
+.google-icon-svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.google-icon-svg-lg {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+}
+
+.google-icon-svg-sm {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* Matte Yellow Headline */
+.yellow-headline {
+    font-family: var(--font-heading);
+    font-size: 3.1rem;
+    font-weight: 800;
+    color: var(--yellow-headline);
+    letter-spacing: -0.03em;
+    line-height: 1.18;
+    text-shadow: none;
+    cursor: default;
+}
+
+.section-subtitle {
+    font-size: 1.08rem;
+    color: #94A3B8;
+    max-width: 620px;
+    line-height: 1.6;
+}
+
+/* --- Hero Rating Breakdown Card --- */
+.rating-breakdown-card {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 1.25rem 2.25rem;
+    background: rgba(8, 11, 17, 0.7);
+    backdrop-filter: blur(16px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    margin-top: 0.5rem;
+}
+
+.score-box-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.google-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.score-val {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--yellow-headline);
+    line-height: 1;
+}
+
+.stars-column {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stars-row {
+    display: flex;
+    gap: 4px;
+}
+
+.star-svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--yellow-star);
+}
+
+.rating-subtext {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #94A3B8;
+}
+
+/* Bars Column Right */
+.bars-column-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 220px;
+}
+
+.bar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #CBD5E1;
+}
+
+.bar-lbl {
+    width: 50px;
+    flex-shrink: 0;
+}
+
+.bar-track {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--yellow-headline);
+    border-radius: 9999px;
+}
+
+.bar-pct {
+    width: 32px;
+    text-align: right;
+    font-weight: 700;
+    color: #94A3B8;
+}
+
+/* --- Controls Toolbar: Filters & Live Real-time Search --- */
+.controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    width: 100%;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.category-tabs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tab-btn {
+    padding: 0.65rem 1.35rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #CBD5E1;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--apple-spring);
+}
+
+.tab-btn:hover {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--yellow-headline);
+    border-color: rgba(245, 158, 11, 0.3);
+    transform: translateY(-2px);
+}
+
+.tab-btn.active {
+    background: var(--yellow-headline);
+    color: #0F172A;
+    border-color: var(--yellow-headline);
+    font-weight: 700;
+}
+
+/* Search Box Wrapper */
+.search-box-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 300px;
+}
+
+.search-icon-svg {
+    position: absolute;
+    left: 1rem;
+    width: 16px;
+    height: 16px;
+    color: #64748B;
+    pointer-events: none;
+}
+
+#live-search-input {
+    width: 100%;
+    padding: 0.65rem 1rem 0.65rem 2.6rem;
+    border-radius: var(--radius-pill);
+    background: rgba(8, 11, 17, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    outline: none;
+    transition: var(--apple-spring);
+}
+
+#live-search-input:focus {
+    border-color: var(--yellow-headline);
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.25);
+    background: rgba(8, 11, 17, 0.95);
+}
+
+.showing-status-bar {
+    font-size: 0.82rem;
+    color: #64748B;
+    font-weight: 600;
+}
+
+/* --- Layout Wrapper --- */
+.main-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1480px;
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+    padding: 4rem 3rem 0 3rem;
+}
+
+/* --- Perfectly Aligned Grid of White Glowing Cards --- */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5.5rem 4.5rem;
+    align-items: stretch;
+    perspective: 1200px;
+    padding: 2rem 0 3.5rem 0;
+}
+
+.col-span-1 { grid-column: span 1; }
+.col-span-2 { grid-column: span 2; }
+
+/* --- White Glowing Cards --- */
+.white-glow-card {
+    background: var(--bg-card-white);
+    color: var(--text-dark-primary);
+    border-radius: var(--radius-card);
+    padding: 2.1rem;
+    box-shadow: var(--white-glow-ambient);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 260px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, opacity 0.3s ease;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.white-glow-card.hidden-card {
+    display: none !important;
+}
+
+/* Apple Specular Cursor Spotlight Glare Light */
+.card-glare-light {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle 220px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.75) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 80%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.white-glow-card:hover .card-glare-light {
+    opacity: 1;
+}
+
+.white-glow-card:hover {
+    box-shadow: var(--white-glow-hover);
+    border-color: #FFFFFF;
+}
+
+/* Card Header */
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.quote-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F1F5F9;
+    flex-shrink: 0;
+}
+
+.quote-svg {
+    width: 22px;
+    height: 22px;
+}
+
+.accent-blue { background: #E0F2FE; color: var(--accent-blue); }
+.accent-violet { background: #F3E8FF; color: var(--accent-violet); }
+.accent-red { background: #FFE4E6; color: var(--accent-red); }
+.accent-yellow { background: #FEF9C3; color: #D97706; }
+
+.card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.verified-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #F1F5F9;
+    color: var(--text-dark-secondary);
+    border: 1px solid #E2E8F0;
+    white-space: nowrap;
+}
+
+.google-pill {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #1E293B;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Card Body & Text Alignment */
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 1.25rem 0;
+    position: relative;
+    z-index: 2;
+}
+
+.review-text {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-dark-primary);
+    line-height: 1.6;
+}
+
+.margin-bottom-sm {
+    margin-bottom: 0.85rem;
+}
+
+/* Metric Box inside Card 3 */
+.metric-highlight-box {
+    margin-top: 1rem;
+    padding: 0.85rem 1.1rem;
+    background: #F8FAFC;
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.metric-val {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent-red);
+    line-height: 1;
+}
+
+.metric-lbl {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-dark-muted);
+}
+
+/* Card Footer Alignment */
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #F1F5F9;
+    margin-top: auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.author-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.author-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #FFFFFF;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+}
+
+.avatar-blue { background: linear-gradient(135deg, #3B82F6, #1D4ED8); }
+.avatar-violet { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+.avatar-red { background: linear-gradient(135deg, #F43F5E, #BE123C); }
+.avatar-yellow { background: linear-gradient(135deg, #F59E0B, #B45309); }
+
+.author-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.author-name {
+    font-family: var(--font-heading);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-dark-primary);
+    line-height: 1.2;
+}
+
+.author-title {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-dark-muted);
+}
+
+/* Upvote Button */
+.upvote-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: var(--text-dark-secondary);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--apple-spring);
+    flex-shrink: 0;
+}
+
+.thumbs-svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.2s ease;
+}
+
+.upvote-btn:hover {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+    transform: translateY(-1px);
+}
+
+.upvote-btn:hover .thumbs-svg {
+    transform: scale(1.15) rotate(-8deg);
+}
+
+.upvote-btn.liked {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+    color: var(--accent-blue);
+    font-weight: 800;
+}
+
+.upvote-btn.liked .thumbs-svg {
+    fill: var(--accent-blue);
+    stroke: var(--accent-blue);
+}
+
+/* Technical Footer */
+.reviews-footer {
+    width: 100%;
+    max-width: 1240px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-glass-light);
+    font-size: 0.85rem;
+    color: var(--text-dark-muted);
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 3.5rem auto 2rem auto;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-brand {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.footer-copy {
+    color: #64748B;
+}
+
+.footer-sync-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent-green);
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-green);
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.trust-badge-footer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.35rem 0.85rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    color: #94A3B8;
+}
+
+.shield-footer-svg {
+    width: 14px;
+    height: 14px;
+    color: var(--yellow-headline);
+}
+
+/* ==========================================================================
+   2-COLOR PROXIMITY LIQUID CHARACTER WAVE ANIMATION ENGINE
+   ========================================================================== */
+
+.liquid-target {
+    display: inline-block;
+    cursor: default;
+}
+
+.liquid-target .char {
+    display: inline-block;
+    position: relative;
+    will-change: transform, color, text-shadow, filter;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s ease, text-shadow 0.22s ease, filter 0.22s ease;
+    white-space: pre;
+}
+
+/* --- Review Inspection Modal Lightbox --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 11, 17, 0.85);
+    backdrop-filter: blur(14px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card-glow {
+    width: 100%;
+    max-width: 620px;
+    padding: 2.5rem;
+    background: #FFFFFF;
+    color: var(--text-dark-primary);
+    border-radius: 24px;
+    box-shadow: 0 0 60px rgba(255, 255, 255, 0.6), 0 25px 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+    transform: scale(0.92) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.active .modal-card-glow {
+    transform: scale(1) translateY(0);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-dark-muted);
+    transition: var(--apple-spring);
+}
+
+.modal-close-btn:hover {
+    background: var(--accent-red);
+    color: #FFFFFF;
+    border-color: var(--accent-red);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.modal-quote {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    font-weight: 600;
+    color: var(--text-dark-primary);
+    margin-bottom: 2rem;
+}
+
+.modal-author-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 1.25rem;
+    border-top: 1px solid #F1F5F9;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+    .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4rem 3rem;
+    }
+    .col-span-2 { grid-column: span 2; }
+}
+
+@media (max-width: 768px) {
+    body { padding-top: 4.5rem; }
+    .yellow-headline { font-size: 2.1rem; }
+    .reviews-grid { grid-template-columns: 1fr; gap: 3.5rem 1rem; }
+    .col-span-2 { grid-column: span 1; }
+    .rating-breakdown-card { flex-direction: column; gap: 1rem; }
+    .controls-bar { flex-direction: column; align-items: stretch; }
+    .search-box-wrapper { min-width: 100%; }
+}
+
+/* ==========================================================================
+   CARTOON HUMAN CHARACTER ATTACHMENTS & WALK CYCLE ENGINE
+   ========================================================================== */
+
+.review-card {
+    position: relative;
+    overflow: visible !important;
+}
+
+/* Character Container */
+.card-character {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* 1. Googly Cartoon Eyes (Top Edge) */
+.card-eyes {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 12;
+}
+
+.card-eyes .eye {
+    width: 22px;
+    height: 22px;
+    background: #FFFFFF;
+    border: 2px solid var(--limb-color, #2563EB);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    animation: eyeBlink 4s infinite ease-in-out;
+}
+
+.card-eyes .pupil {
+    width: 8px;
+    height: 8px;
+    background: var(--limb-color, #2563EB);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out;
+}
+
+.card-eyes .pupil::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 2px;
+    height: 2px;
+    background: #FFFFFF;
+    border-radius: 50%;
+}
+
+@keyframes eyeBlink {
+    0%, 94%, 100% { transform: scaleY(1); }
+    97% { transform: scaleY(0.1); }
+}
+
+/* 2. Side Cartoon Arms (Contained Bounds) */
+.card-arm {
+    position: absolute;
+    top: 38%;
+    width: 18px;
+    height: 48px;
+    border: 3.5px solid var(--limb-color, #2563EB);
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    background: transparent;
+    z-index: 5;
+    transform-origin: top center;
+    transition: transform 0.2s ease;
+}
+
+.card-arm.left-arm {
+    left: -12px;
+    border-right: none;
+    transform: rotate(10deg);
+}
+
+.card-arm.right-arm {
+    right: -12px;
+    border-left: none;
+    transform: rotate(-10deg);
+}
+
+.card-arm .glove {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--limb-color, #2563EB);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.glove-yellow { background: #FFD166; }
+.glove-coral { background: #FF5964; }
+.glove-cyan { background: #06D6A0; }
+.glove-purple { background: #A78BFA; }
+.glove-lime { background: #84CC16; }
+.glove-orange { background: #FB923C; }
+
+/* 3. Bottom Cartoon Legs (Contained Bounds) */
+.card-legs {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 32px;
+    z-index: 4;
+}
+
+.card-legs .leg {
+    width: 7px;
+    height: 22px;
+    background: var(--limb-color, #2563EB);
+    border-radius: 4px;
+    position: relative;
+    transform-origin: top center;
+}
+
+.card-legs .shoe {
+    position: absolute;
+    bottom: -5px;
+    left: -6px;
+    width: 22px;
+    height: 13px;
+    border-radius: 6px 12px 3px 3px;
+    border: 2px solid var(--limb-color, #2563EB);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+/* Cartoon Sneaker White Toe Cap & Sole Details */
+.card-legs .shoe::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 7px;
+    background: #FFFFFF;
+    border-left: 1.5px solid var(--limb-color, #2563EB);
+    border-radius: 0 8px 0 0;
+}
+
+.card-legs .shoe::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #FFFFFF;
+    border-top: 1px solid var(--limb-color, #2563EB);
+}
+
+.shoe-blue { background: #2563EB; }
+.shoe-violet { background: #7C3AED; }
+.shoe-red { background: #DC2626; }
+.shoe-yellow { background: #D97706; }
+
+/* Parade Toolbar Button Styling */
+.tab-btn.parade-btn {
+    background: linear-gradient(135deg, #7C3AED, #2563EB);
+    color: #FFFFFF;
+    font-weight: 700;
+    border: none;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+}
+
+.tab-btn.parade-btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45);
+}
+
+/* ==========================================================================
+   WALK STYLE ANIMATION ENGINE (6 DISTINCT CARTOON STYLES)
+   ========================================================================== */
+
+.review-card.is-walking {
+    will-change: transform;
+    pointer-events: none;
+}
+
+/* Style 1: Bouncy High-Knee Strut (Card 1 - Elena) */
+.review-card[data-walk-style="strut"].is-walking {
+    animation: walkStrutBody 0.6s infinite ease-in-out alternate;
+}
+.review-card[data-walk-style="strut"].is-walking .left-leg { animation: walkStrutLegLeft 0.6s infinite linear; }
+.review-card[data-walk-style="strut"].is-walking .right-leg { animation: walkStrutLegRight 0.6s infinite linear; }
+.review-card[data-walk-style="strut"].is-walking .left-arm { animation: walkStrutArmLeft 0.6s infinite linear; }
+.review-card[data-walk-style="strut"].is-walking .right-arm { animation: walkStrutArmRight 0.6s infinite linear; }
+
+@keyframes walkStrutBody {
+    0% { transform: translateY(0) rotate(-2deg); }
+    100% { transform: translateY(-12px) rotate(2deg); }
+}
+@keyframes walkStrutLegLeft {
+    0%, 100% { transform: rotate(-25deg) translateY(0); }
+    50% { transform: rotate(25deg) translateY(-5px); }
+}
+@keyframes walkStrutLegRight {
+    0%, 100% { transform: rotate(25deg) translateY(-5px); }
+    50% { transform: rotate(-25deg) translateY(0); }
+}
+@keyframes walkStrutArmLeft {
+    0%, 100% { transform: rotate(25deg); }
+    50% { transform: rotate(-25deg); }
+}
+@keyframes walkStrutArmRight {
+    0%, 100% { transform: rotate(-25deg); }
+    50% { transform: rotate(25deg); }
+}
+
+/* Style 2: Stealthy Tippy-Toe Sneak (Card 2 - Marcus) */
+.review-card[data-walk-style="sneak"].is-walking {
+    animation: walkSneakBody 0.9s infinite ease-in-out alternate;
+}
+.review-card[data-walk-style="sneak"].is-walking .left-leg { animation: walkSneakLegLeft 0.9s infinite ease-in-out; }
+.review-card[data-walk-style="sneak"].is-walking .right-leg { animation: walkSneakLegRight 0.9s infinite ease-in-out; }
+.review-card[data-walk-style="sneak"].is-walking .left-arm { animation: walkSneakArmLeft 0.9s infinite ease-in-out; }
+.review-card[data-walk-style="sneak"].is-walking .right-arm { animation: walkSneakArmRight 0.9s infinite ease-in-out; }
+
+@keyframes walkSneakBody {
+    0% { transform: translateY(4px) rotate(-3deg) scaleY(0.97); }
+    100% { transform: translateY(-3px) rotate(1deg) scaleY(1.02); }
+}
+@keyframes walkSneakLegLeft {
+    0%, 100% { transform: rotate(-18deg) scaleY(0.9); }
+    50% { transform: rotate(20deg) scaleY(1.1); }
+}
+@keyframes walkSneakLegRight {
+    0%, 100% { transform: rotate(20deg) scaleY(1.1); }
+    50% { transform: rotate(-18deg) scaleY(0.9); }
+}
+@keyframes walkSneakArmLeft {
+    0%, 100% { transform: rotate(30deg); }
+    50% { transform: rotate(10deg); }
+}
+@keyframes walkSneakArmRight {
+    0%, 100% { transform: rotate(-10deg); }
+    50% { transform: rotate(-30deg); }
+}
+
+/* Style 3: Wobbly Jelly Walk (Card 3 - Sophia) */
+.review-card[data-walk-style="wobble"].is-walking {
+    animation: walkWobbleBody 0.7s infinite ease-in-out alternate;
+}
+.review-card[data-walk-style="wobble"].is-walking .left-leg { animation: walkWobbleLegLeft 0.7s infinite linear; }
+.review-card[data-walk-style="wobble"].is-walking .right-leg { animation: walkWobbleLegRight 0.7s infinite linear; }
+.review-card[data-walk-style="wobble"].is-walking .left-arm { animation: walkWobbleArmLeft 0.7s infinite ease-in-out; }
+.review-card[data-walk-style="wobble"].is-walking .right-arm { animation: walkWobbleArmRight 0.7s infinite ease-in-out; }
+
+@keyframes walkWobbleBody {
+    0% { transform: translateY(-6px) rotate(-5deg) skewX(-3deg); }
+    100% { transform: translateY(-2px) rotate(5deg) skewX(3deg); }
+}
+@keyframes walkWobbleLegLeft {
+    0%, 100% { transform: rotate(-28deg) skewX(-4deg); }
+    50% { transform: rotate(24deg) skewX(4deg); }
+}
+@keyframes walkWobbleLegRight {
+    0%, 100% { transform: rotate(24deg) skewX(4deg); }
+    50% { transform: rotate(-28deg) skewX(-4deg); }
+}
+@keyframes walkWobbleArmLeft {
+    0%, 100% { transform: rotate(32deg); }
+    50% { transform: rotate(-18deg); }
+}
+@keyframes walkWobbleArmRight {
+    0%, 100% { transform: rotate(-18deg); }
+    50% { transform: rotate(32deg); }
+}
+
+/* Style 4: Cool Hip-Hop Groove (Card 4 - David) */
+.review-card[data-walk-style="cool"].is-walking {
+    animation: walkCoolBody 0.8s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+.review-card[data-walk-style="cool"].is-walking .left-leg { animation: walkCoolLegLeft 0.8s infinite ease-in-out; }
+.review-card[data-walk-style="cool"].is-walking .right-leg { animation: walkCoolLegRight 0.8s infinite ease-in-out; }
+.review-card[data-walk-style="cool"].is-walking .left-arm { animation: walkCoolArmLeft 0.8s infinite ease-in-out; }
+.review-card[data-walk-style="cool"].is-walking .right-arm { animation: walkCoolArmRight 0.8s infinite ease-in-out; }
+
+@keyframes walkCoolBody {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-9px) rotate(-2deg); }
+}
+@keyframes walkCoolLegLeft {
+    0%, 100% { transform: rotate(-20deg) translateX(-3px); }
+    50% { transform: rotate(18deg) translateX(3px); }
+}
+@keyframes walkCoolLegRight {
+    0%, 100% { transform: rotate(18deg) translateX(3px); }
+    50% { transform: rotate(-20deg) translateX(-3px); }
+}
+@keyframes walkCoolArmLeft {
+    0%, 100% { transform: rotate(24deg); }
+    50% { transform: rotate(-24deg); }
+}
+@keyframes walkCoolArmRight {
+    0%, 100% { transform: rotate(-24deg); }
+    50% { transform: rotate(24deg); }
+}
+
+/* Style 5: Parade Marching Cadet (Card 5 - Alex) */
+.review-card[data-walk-style="march"].is-walking {
+    animation: walkMarchBody 0.5s infinite steps(4, end);
+}
+.review-card[data-walk-style="march"].is-walking .left-leg { animation: walkMarchLegLeft 0.5s infinite ease-in-out; }
+.review-card[data-walk-style="march"].is-walking .right-leg { animation: walkMarchLegRight 0.5s infinite ease-in-out; }
+.review-card[data-walk-style="march"].is-walking .left-arm { animation: walkMarchArmLeft 0.5s infinite ease-in-out; }
+.review-card[data-walk-style="march"].is-walking .right-arm { animation: walkMarchArmRight 0.5s infinite ease-in-out; }
+
+@keyframes walkMarchBody {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+@keyframes walkMarchLegLeft {
+    0%, 100% { transform: rotate(-30deg); }
+    50% { transform: rotate(30deg); }
+}
+@keyframes walkMarchLegRight {
+    0%, 100% { transform: rotate(30deg); }
+    50% { transform: rotate(-30deg); }
+}
+@keyframes walkMarchArmLeft {
+    0%, 100% { transform: rotate(32deg); }
+    50% { transform: rotate(-32deg); }
+}
+@keyframes walkMarchArmRight {
+    0%, 100% { transform: rotate(-32deg); }
+    50% { transform: rotate(32deg); }
+}
+
+/* Style 6: Heavy Stomp (Card 6 - Jonathan) */
+.review-card[data-walk-style="stomp"].is-walking {
+    animation: walkStompBody 0.75s infinite cubic-bezier(0.22, 1, 0.36, 1);
+}
+.review-card[data-walk-style="stomp"].is-walking .left-leg { animation: walkStompLegLeft 0.75s infinite ease-in-out; }
+.review-card[data-walk-style="stomp"].is-walking .right-leg { animation: walkStompLegRight 0.75s infinite ease-in-out; }
+.review-card[data-walk-style="stomp"].is-walking .left-arm { animation: walkStompArmLeft 0.75s infinite ease-in-out; }
+.review-card[data-walk-style="stomp"].is-walking .right-arm { animation: walkStompArmRight 0.75s infinite ease-in-out; }
+
+@keyframes walkStompBody {
+    0% { transform: translateY(6px) scale(1.02, 0.95); }
+    40% { transform: translateY(-12px) scale(0.98, 1.03); }
+    80%, 100% { transform: translateY(6px) scale(1.02, 0.94); }
+}
+@keyframes walkStompLegLeft {
+    0%, 100% { transform: rotate(-25deg) scaleY(0.92); }
+    50% { transform: rotate(25deg) scaleY(1.15); }
+}
+@keyframes walkStompLegRight {
+    0%, 100% { transform: rotate(25deg) scaleY(1.15); }
+    50% { transform: rotate(-25deg) scaleY(0.92); }
+}
+@keyframes walkStompArmLeft {
+    0%, 100% { transform: rotate(28deg); }
+    50% { transform: rotate(-28deg); }
+}
+@keyframes walkStompArmRight {
+    0%, 100% { transform: rotate(-28deg); }
+    50% { transform: rotate(28deg); }
+}
